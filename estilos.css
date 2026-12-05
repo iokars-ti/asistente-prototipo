@@ -1,0 +1,35 @@
+:root {
+  --fondo: #f4f6f8; --tarjeta: #ffffff; --texto: #05141f; --tenue: #5b6470; --linea: #dde2e8;
+  --barra: #05141f; --urgente: #ea0029; --ok: #067647; --acento: #05141f;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fondo: #0b1822; --tarjeta: #13202b; --texto: #eef2f5; --tenue: #9aa4b1; --linea: #263543; --barra: #05141f; --acento: #eef2f5; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 17px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo); color: var(--texto); padding-bottom: env(safe-area-inset-bottom); }
+.barra { display: flex; align-items: center; justify-content: space-between; background: var(--barra); color: #fff;
+  padding: calc(env(safe-area-inset-top) + 12px) 18px 12px; position: sticky; top: 0; z-index: 5; }
+.barra h1 { margin: 0; font-size: 22px; }
+.icono { min-width: 44px; min-height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; font-size: 22px; }
+main { padding: 14px 16px 24px; max-width: 640px; margin: 0 auto; }
+.tenue { color: var(--tenue); }
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 18px; padding: 14px 16px; margin: 0 0 12px; }
+.tarjeta .fila { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.tarjeta b { font-size: 17px; }
+.tarjeta .hora { color: var(--tenue); font-size: 14px; white-space: nowrap; }
+.tarjeta p { margin: 6px 0 0; }
+.tarjeta .motivo { color: var(--tenue); font-size: 14px; }
+.chip { display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--linea); color: var(--texto); margin: 8px 6px 0 0; }
+.chip.urg { background: var(--urgente); color: #fff; }
+.chip.ok { background: var(--ok); color: #fff; }
+.vacio, .error, .acceso { text-align: center; padding: 28px 12px; }
+.error { color: var(--urgente); }
+button.principal { min-height: 48px; padding: 0 22px; border: 0; border-radius: 14px; background: var(--acento); color: var(--fondo); font-size: 17px; font-weight: 600; }
+.pie { max-width: 640px; margin: 0 auto; padding: 0 16px 32px; font-size: 14px; color: var(--tenue); }
+.pie summary { min-height: 44px; display: flex; align-items: center; }
+.pie ul { padding-left: 18px; margin: 0 0 10px; }
+.pie button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--texto); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
